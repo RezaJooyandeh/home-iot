@@ -1,6 +1,6 @@
 # Changelog
 
-<!-- version list -->
+## 0.1.0
 
 First release, supporting the Govee H5082 dual smart plug.
 

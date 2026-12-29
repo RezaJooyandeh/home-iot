@@ -22,10 +22,8 @@ captures from hypotheses and identify firmware, adapter/backend and test steps
 without exposing device identifiers.
 
 To add a package, create `packages/<name>/` with its own `pyproject.toml`,
-`README.md`, `CHANGELOG.md`, `LICENSE`, `src/` and `tests/`, copy the
-`[tool.semantic_release]` settings from an existing package with its own
-`tag_format` and release commit message, and add it to the package lists in
-`.github/workflows/ci.yml` and `release.yml`.
+`README.md`, `CHANGELOG.md`, `LICENSE`, `src/` and `tests/`, and add it to the
+package lists in `.github/workflows/ci.yml` and `release.yml`.
 
 ## govee-ble-plug
 
@@ -51,18 +49,21 @@ inside an encrypted session, so it would need an encryption layer between
 
 ## Releases
 
-Each package is released on its own from `release.yml` by choosing it when
-dispatching the workflow. Versions come from Conventional Commit subjects that
-touch the package's folder, and tags are named `<package>-v<version>`.
+Each package is versioned and released on its own:
 
-Use Conventional Commit subjects for versioned changes. If `main` is protected,
-allow the release workflow's identity to push version commits and tags. PyPI
-accepts uploads only from the trusted publisher registered for `release.yml`
-and the `pypi` environment, which only `main` can deploy to.
-The manual release workflow requires dispatch on `main` and environment
-approval if configured. If the PyPI step fails after GitHub tags the release,
-review the failure and retry the publishing job from the same workflow run;
-do not create a new release just to retry publication.
+1. Set the new version in the package's `pyproject.toml`, for example with
+   `uv version --bump minor` from the package folder.
+2. Add a `## <version>` section at the top of its `CHANGELOG.md` describing
+   what changed for users.
+3. Commit, push to `main`, and run the Release workflow for the package.
+
+The workflow stops if the version is already tagged or has no changelog
+section. Otherwise it runs the checks, builds the package, tags the commit
+`<package>-v<version>`, creates a GitHub release from the changelog section,
+and publishes to PyPI. PyPI accepts uploads only from the trusted publisher
+registered for `release.yml` and the `pypi` environment, which only `main` can
+deploy to. If the PyPI step fails after the tag is created, retry the publish
+job from the same workflow run; do not bump the version just to retry.
 
 Any eventual Home Assistant submission should be prepared and submitted by a
 human after reviewing its contribution policy. This project does not submit
