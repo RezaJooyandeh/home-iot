@@ -2,7 +2,8 @@
 
 The packages live under `packages/` in one [uv](https://docs.astral.sh/uv/)
 workspace with Python 3.14 or later. Lint and type-check settings are shared in
-the root `pyproject.toml`; each package keeps its own test settings.
+the root `pyproject.toml`; each package keeps its own test settings. `main` is
+protected: changes go through pull requests, and CI must pass before merging.
 
 ```text
 uv sync --all-packages
@@ -55,7 +56,8 @@ Each package is versioned and released on its own:
    `uv version --bump minor` from the package folder.
 2. Add a `## <version>` section at the top of its `CHANGELOG.md` describing
    what changed for users.
-3. Commit, push to `main`, and run the Release workflow for the package.
+3. Merge the change into `main` through a pull request, then run the Release
+   workflow for the package.
 
 The workflow stops if the version is already tagged or has no changelog
 section. Otherwise it runs the checks, builds the package, tags the commit
