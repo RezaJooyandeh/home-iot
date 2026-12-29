@@ -55,16 +55,11 @@ Each package is released on its own from `release.yml` by choosing it when
 dispatching the workflow. Versions come from Conventional Commit subjects that
 touch the package's folder, and tags are named `<package>-v<version>`.
 
-The `.github` files are inert while nested in another repository. After
-moving this folder to its own repository, review the workflows, protect
-`main`, require CI, and use Conventional Commit subjects for versioned
-changes. Authorize the release workflow's identity to push version commits and
-tags; if branch protection requires a separate release identity, configure
-that explicitly before enabling the workflow. For PyPI, configure a pending
-or existing trusted publisher for
-`release.yml`, using the standalone repository identity and protected `pypi`
-environment. Then set repository variable `ENABLE_PUBLISHING` to `true`.
-The manual release workflow still requires dispatch on `main` and environment
+Use Conventional Commit subjects for versioned changes. If `main` is protected,
+allow the release workflow's identity to push version commits and tags. PyPI
+accepts uploads only from the trusted publisher registered for `release.yml`
+and the `pypi` environment, which only `main` can deploy to.
+The manual release workflow requires dispatch on `main` and environment
 approval if configured. If the PyPI step fails after GitHub tags the release,
 review the failure and retry the publishing job from the same workflow run;
 do not create a new release just to retry publication.
