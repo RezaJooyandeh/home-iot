@@ -5,7 +5,7 @@ workspace. Each package is versioned, released and published on its own.
 
 | Package | Description |
 | --- | --- |
-| [govee-ble-plug](packages/govee-ble-plug/) | Asynchronous Bluetooth discovery and control of the Govee H5082 dual smart plug |
+| [govee-ble-plug](packages/govee-ble-plug/) | Local Bluetooth control of Govee smart plugs; currently supports the H5082 |
 
 See [CONTRIBUTING](CONTRIBUTING.md) for development and releases. Licensed
 under [MIT](LICENSE).
