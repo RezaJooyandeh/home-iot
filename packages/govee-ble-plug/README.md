@@ -4,14 +4,14 @@ An asynchronous Python library for local Bluetooth discovery and control of
 Govee smart plugs. The **Govee H5082 dual smart plug** is the first and only
 supported model. Requires Python 3.14 or later. **Partially verified on real
 hardware** (see [Hardware status](#hardware-status)); unit tests use mocked
-Bluetooth clients. This package is not published to PyPI.
+Bluetooth clients.
 
 Only the H5082 unencrypted protocol is in scope. No other plug models, encrypted
 firmware, energy monitoring, or cloud API are included.
 
 ## Usage
 
-Install from this directory with `python -m pip install .`. You need a
+Install with `python -m pip install govee-ble-plug`. You need a
 Bluetooth adapter that can make connections, not
 only receive advertisements.
 
