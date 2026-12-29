@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "govee-ble-plug"
-version = "0.1.0"
+version = "0.1.1"
 description = "Asynchronous Bluetooth discovery and control for supported Govee smart plugs"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -18,6 +18,11 @@ classifiers = [
     "Topic :: Home Automation",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Source = "https://github.com/RezaJooyandeh/home-iot/tree/main/packages/govee-ble-plug"
+Issues = "https://github.com/RezaJooyandeh/home-iot/issues"
+Changelog = "https://github.com/RezaJooyandeh/home-iot/blob/main/packages/govee-ble-plug/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/govee_ble_plug"]
