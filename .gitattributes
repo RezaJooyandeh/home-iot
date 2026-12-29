@@ -1,0 +1,2 @@
+# Store text files with LF; check them out with the platform's line endings.
+* text=auto

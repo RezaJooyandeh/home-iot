@@ -1,0 +1,10 @@
+Govee BLE Plug
+Licensed under the MIT License (see LICENSE).
+
+The protocol knowledge in this library comes from the following projects,
+whose work is greatly appreciated.
+
+- virtuald/govee-ble-plugs and its contributors
+  https://github.com/virtuald/govee-ble-plugs
+- egold555/Govee-Reverse-Engineering and its contributors
+  https://github.com/egold555/Govee-Reverse-Engineering
