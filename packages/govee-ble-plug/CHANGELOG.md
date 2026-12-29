@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The PyPI page links to the source code, issue tracker and changelog.
+- The README says to install the package from PyPI.
+
 ## 0.1.0
 
 First release, supporting the Govee H5082 dual smart plug.
