@@ -2,15 +2,20 @@
 
 <!-- version list -->
 
-## Initial development (unreleased)
+First release, supporting the Govee H5082 dual smart plug.
 
-- Govee H5082 support: discovery from advertisements, outlet-state decoding
-  with a caller-supplied manufacturer layout, pairing, authentication,
-  acknowledged outlet control, and reading the firmware version, hardware
-  version, and MAC address.
-- Supported-model detection with `detect_model()`.
-- Async Bluetooth transport built on Bleak with serialized operations,
-  bounded timeouts, connection retries, and reliable disconnects.
-- Typed errors for connection, timeout, pairing, authentication, and protocol
-  failures.
-- A manual hardware-test script.
+- **Find plugs:** recognize an H5082 from its Bluetooth advertisement with
+  `is_h5082()` or `detect_model()`, and read both outlets' on/off state from
+  the same advertisement with `decode_h5082_outlet_states()`.
+- **Pair:** `H5082.pair()` gets the plug's key while you press either of its
+  buttons. Store the key yourself; the library never saves or logs it.
+- **Control:** `H5082.set_outlet()` turns the left or right outlet on or off
+  using the key, and waits for the plug to confirm.
+- **Plug information:** `firmware_version()`, `hardware_version()` and
+  `mac_address()` read details from the plug without a key.
+- **Errors:** every failure raises a `GoveePlugError` subclass naming its cause:
+  `PlugConnectionError`, `PlugTimeoutError`, `PairingError`,
+  `AuthenticationError` or `ProtocolError`.
+- **Connections:** each operation opens its own connection, with timeouts and
+  retries, and always disconnects. Operations on the same `H5082` object run
+  one at a time.
