@@ -1,5 +1,7 @@
 # home-iot
 
+[![CI](https://github.com/RezaJooyandeh/home-iot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RezaJooyandeh/home-iot/actions/workflows/ci.yml?query=branch%3Amain)
+
 Python packages for local control of smart-home devices, kept in one uv
 workspace. Each package is versioned, released and published on its own.
 
